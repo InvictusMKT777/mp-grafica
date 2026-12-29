@@ -1,0 +1,1195 @@
+<script>
+(function(){
+var partes=location.pathname.toLowerCase().split('/').filter(Boolean);
+if(partes[partes.length-1]!=='cartoes-de-visita-couche-250gr-w3wdb')return;
+var raiz=document.documentElement;
+raiz.classList.add('mp-cartao-inicial');
+function ocultarDetalhes(){
+var produto=document.querySelector('#single-product');
+if(!produto)return;
+produto.querySelectorAll('a,button,span,[role="button"]').forEach(function(el){
+if(el.closest('#mp-cartao-config'))return;
+var t=el.textContent.toLowerCase().trim().split(' ').join('').split('\n').join('').split('\t').join('').split('.').join('').split('…').join('');
+if(t==='vermaisdetalhes'||t==='vermaisdetalhe'){
+if(!el.classList.contains('mp-cartao-detalhes'))el.classList.add('mp-cartao-detalhes');
+}
+});
+}
+var observer=new MutationObserver(ocultarDetalhes);
+observer.observe(raiz,{childList:true,subtree:true,characterData:true});
+ocultarDetalhes();
+setTimeout(function(){
+raiz.classList.remove('mp-cartao-inicial');
+if(!document.getElementById('mp-cartao-config')){
+observer.disconnect();
+document.querySelectorAll('#single-product .mp-cartao-detalhes').forEach(function(el){el.classList.remove('mp-cartao-detalhes');});
+}
+},15000);
+})();
+</script>
+<style>
+/* ANTIPISCADA EXCLUSIVA DOS CARTOES */ html.mp-cartao-inicial #single-product :is(.js-product-variants,.product-variants), #single-product.mp-cartao-ativo :is(.js-product-variants,.product-variants){position:absolute!important;left:-99999px!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:none!important;animation:none!important;}
+html.mp-cartao-inicial #single-product :is(#price_display,#compare_price_display,.js-price-display,.js-compare-price-display,.js-installments-container,.js-product-installments,.js-payment-discount-price-product,.mp-cartao-detalhes), #single-product.mp-cartao-ativo :is(.js-installments-container,.js-product-installments,.js-payment-discount-price-product,.mp-cartao-detalhes){display:none!important;visibility:hidden!important;}
+#mp-cartao-config{--mp-rosa:#F50092;width:100%;max-width:100%;min-width:0;box-sizing:border-box;display:block;flex:0 0 100%;font-family:inherit;color:#171717;margin:20px 0;}
+#mp-cartao-config *{box-sizing:border-box;}
+#mp-cartao-config .mp-section{width:100%;background:#fff;border:1px solid #e3e3e3;border-radius:12px;padding:18px;margin-bottom:14px;}
+#mp-cartao-config .mp-heading{font-size:18px;font-weight:700;line-height:1.4;margin:0 0 5px;color:#111;}
+#mp-cartao-config .mp-subtitle{font-size:13px;color:#777;line-height:1.5;margin:0 0 15px;}
+#mp-cartao-config .mp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;}
+#mp-cartao-config .mp-option{position:relative;width:100%;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #dedede;border-radius:10px;background:#fff;padding:12px;color:#111;font-family:inherit;text-align:center;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s;outline:none;}
+#mp-cartao-config .mp-option:hover{border-color:var(--mp-rosa);}
+#mp-cartao-config .mp-option.mp-active{border:2px solid var(--mp-rosa);background:#fff5fa;padding:11px;}
+#mp-cartao-config .mp-option.mp-fixed{cursor:pointer;}
+#mp-cartao-config .mp-option:focus-visible{outline:2px solid var(--mp-rosa);outline-offset:3px;}
+#mp-cartao-config .mp-option:disabled{opacity:.45;cursor:not-allowed;}
+#mp-cartao-config .mp-image{display:flex;justify-content:center;align-items:center;width:100%;aspect-ratio:5/3;border-radius:7px;background:#f5f5f5;overflow:hidden;margin-bottom:10px;}
+#mp-cartao-config .mp-image svg{display:block;width:100%;height:100%;}
+#mp-cartao-config .mp-label{font-size:14px;line-height:1.4;font-weight:700;display:block;color:#111;}
+#mp-cartao-config .mp-extra{display:block;font-size:12px;color:#777;margin-top:5px;line-height:1.5;}
+#mp-cartao-config .mp-radio{position:absolute;top:10px;right:10px;width:16px;height:16px;border:1px solid #aaa;border-radius:50%;background:#fff;z-index:2;}
+#mp-cartao-config .mp-active .mp-radio{border-color:var(--mp-rosa);}
+#mp-cartao-config .mp-active .mp-radio:after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--mp-rosa);}
+#mp-cartao-config .mp-quantity{min-height:105px;align-items:flex-start;text-align:left;padding:16px;}
+#mp-cartao-config .mp-quantity.mp-active{padding:15px;}
+#mp-cartao-config .mp-value{display:block;font-size:20px;font-weight:800;color:#000;margin-top:8px;}
+#mp-cartao-config .mp-unitario{display:block;color:#000;font-size:11px;margin-top:5px;}
+#mp-cartao-config .mp-discount{display:inline-block;background:#eaf7ee;color:#218739;font-size:11px;font-weight:700;padding:5px 8px;border-radius:5px;margin-top:9px;}
+#mp-cartao-config .mp-summary{width:100%;background:#f8f8f8;border:1px solid #e3e3e3;border-radius:12px;padding:18px;}
+#mp-cartao-config .mp-line{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;font-size:13px;line-height:1.5;margin-bottom:9px;}
+#mp-cartao-config .mp-line span{color:#666;}
+#mp-cartao-config .mp-line strong{text-align:right;color:#111;font-weight:700;}
+#mp-cartao-config .mp-total-box{border-top:1px solid #ddd;padding-top:14px;margin-top:14px;}
+#mp-cartao-config .mp-total-label{display:block;color:#777;font-size:13px;margin-bottom:4px;}
+#mp-cartao-config .mp-total{display:block;font-size:32px;font-weight:800;color:#000;line-height:1.3;}
+#mp-cartao-config .mp-status{display:block;font-size:12px;line-height:1.5;margin-top:12px;color:#777;}
+#mp-cartao-config .mp-success{color:#218739;}
+#mp-cartao-config .mp-error{color:#b42318;}
+#mp-cartao-config .mp-retry{display:inline-block;background:#fff;border:1px solid #ddd;border-radius:6px;color:#222;padding:8px 12px;margin-top:10px;font-size:12px;font-family:inherit;cursor:pointer;}
+/* ANIMACOES DAS ILUSTRACOES */ #mp-cartao-config .mp-anim-formato, #mp-cartao-config .mp-anim-frente, #mp-cartao-config .mp-anim-verso, #mp-cartao-config .mp-anim-papel, #mp-cartao-config .mp-anim-medida{transform-box:fill-box;transform-origin:center;}
+#mp-cartao-config .mp-active .mp-anim-formato{animation:mpCartaoFlutuar 3s ease-in-out infinite;}
+#mp-cartao-config .mp-active .mp-anim-medida{animation:mpCartaoMedida 3s ease-in-out infinite;}
+#mp-cartao-config .mp-active .mp-anim-frente{animation:mpCartaoFrente 4s ease-in-out infinite;}
+#mp-cartao-config .mp-active .mp-anim-verso{animation:mpCartaoVerso 4s ease-in-out infinite;}
+#mp-cartao-config .mp-active .mp-anim-papel{animation:mpCartaoPapel 3s ease-in-out infinite;}
+#mp-cartao-config .mp-active .mp-anim-brilho{animation:mpCartaoBrilho 3s ease-in-out infinite;}
+@keyframes mpCartaoFlutuar{0%,100%{transform:translateY(0);}
+50%{transform:translateY(-6px);}
+}
+@keyframes mpCartaoMedida{0%,100%{opacity:.65;}
+50%{opacity:1;}
+}
+@keyframes mpCartaoFrente{0%,100%{transform:translateX(0) rotate(0);}
+50%{transform:translateX(-5px) rotate(-4deg);}
+}
+@keyframes mpCartaoVerso{0%,100%{transform:translateX(0) rotate(0);}
+50%{transform:translateX(5px) rotate(4deg);}
+}
+@keyframes mpCartaoPapel{0%,100%{transform:translateY(0);}
+50%{transform:translateY(-9px);}
+}
+@keyframes mpCartaoBrilho{0%,100%{opacity:.2;}
+50%{opacity:.85;}
+}
+@media(prefers-reduced-motion:reduce){#mp-cartao-config svg *{animation:none!important;}
+}
+/* OCULTAR VARIACOES ORIGINAIS */ #single-product.mp-cartao-ativo .mp-cartao-nativo{position:absolute!important;left:-99999px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important;}
+#single-product.mp-cartao-ativo .mp-cartao-preco-original, #single-product.mp-cartao-ativo .mp-cartao-detalhes{display:none!important;}
+@media(max-width:767px){#mp-cartao-config{margin:15px 0;}
+#mp-cartao-config .mp-section{padding:14px;margin-bottom:12px;}
+#mp-cartao-config .mp-grid{gap:9px;}
+#mp-cartao-config .mp-heading{font-size:16px;}
+#mp-cartao-config .mp-label{font-size:12px;}
+#mp-cartao-config .mp-extra{font-size:11px;}
+#mp-cartao-config .mp-quantity{padding:12px;}
+#mp-cartao-config .mp-quantity.mp-active{padding:11px;}
+#mp-cartao-config .mp-value{font-size:18px;}
+#mp-cartao-config .mp-total{font-size:28px;}
+#mp-cartao-config .mp-summary{padding:14px;}
+}
+</style>
+
+<script>
+(function(){
+"use strict";
+var SLUG="cartoes-de-visita-couche-250gr-w3wdb";
+var partes=location.pathname
+.toLowerCase()
+.split("/")
+.filter(Boolean);
+if(partes[partes.length-1]!==SLUG){
+return;
+}
+if(window.mpCartaoConfiguradorAtivo){
+return;
+}
+window.mpCartaoConfiguradorAtivo=true;
+var produto=null;
+var formulario=null;
+var variantes=null;
+var painel=null;
+var papelAtual=0;
+var quantidadeAtual=100;
+var confirmado=false;
+var carregando=false;
+var erro=false;
+var operacao=0;
+var mensagem="";
+var papeis=[
+{
+gramatura:230,
+nome:"Couchê 230 g",
+acabamento:"Brilho",
+nativo:"9x5cm - 4/4 Frente e Verso Coloridos - 230g Brilho",
+quantidades:[
+{q:100,preco:60},
+{q:1000,preco:98}
+]
+},
+{
+gramatura:250,
+nome:"Couchê 250 g",
+acabamento:"Brilho",
+nativo:"9x5cm - 4/4 Frente e Verso Coloridos - 250g Brilho",
+quantidades:[
+{q:210,preco:85}
+]
+}
+];
+function normalizar(valor){
+var texto=String(valor||"")
+.toLowerCase()
+.normalize("NFD");
+var resultado="";
+for(var i=0;i<texto.length;i++){
+var codigo=texto.charCodeAt(i);
+if(codigo>=768 && codigo<=879){
+continue;
+}
+var letra=texto.charAt(i);
+if(letra.trim()===""){
+continue;
+}
+if(letra==="×"){
+letra="x";
+}
+resultado+=letra;
+}
+return resultado;
+}
+function somenteNumeros(valor){
+var texto=String(valor||"");
+var resultado="";
+for(var i=0;i<texto.length;i++){
+var letra=texto.charAt(i);
+if(letra>="0" && letra<="9"){
+resultado+=letra;
+}
+}
+return resultado;
+}
+function moeda(valor){
+return Number(valor).toLocaleString(
+"pt-BR",
+{
+style:"currency",
+currency:"BRL"
+}
+);
+}
+function numero(valor){
+return Number(valor).toLocaleString("pt-BR");
+}
+function unitario(valor){
+return "R$ "+Number(valor).toLocaleString(
+"pt-BR",
+{
+minimumFractionDigits:2,
+maximumFractionDigits:3
+}
+);
+}
+function esperar(tempo){
+return new Promise(function(resolve){
+setTimeout(resolve,tempo);
+});
+}
+function atual(){
+var papel=papeis[papelAtual];
+for(var i=0;i<papel.quantidades.length;i++){
+if(papel.quantidades[i].q===quantidadeAtual){
+return papel.quantidades[i];
+}
+}
+return papel.quantidades[0];
+}
+function produtoCorreto(){
+return !!produto && location.pathname.toLowerCase().split('/').filter(Boolean).pop()===SLUG;
+}
+function correspondePapel(opcao,papel){
+if(!opcao){
+return false;
+}
+var texto=normalizar(
+opcao.textContent+" "+opcao.value
+);
+var exato=normalizar(papel.nativo);
+if(texto.indexOf(exato)!==-1){
+return true;
+}
+return (
+texto.indexOf("9x5")!==-1 &&
+texto.indexOf("4/4")!==-1 &&
+texto.indexOf(papel.gramatura+"g")!==-1 &&
+texto.indexOf("brilho")!==-1
+);
+}
+function correspondeTiragem(opcao,q){
+if(!opcao){
+return false;
+}
+var texto=normalizar(opcao.textContent);
+var numeros=somenteNumeros(texto);
+if(Number(numeros)===q && numeros!==""){
+return true;
+}
+var valor=normalizar(opcao.value);
+return (
+valor===String(q) ||
+valor===String(q)+"unidades" ||
+valor===String(q)+"unidade"
+);
+}
+function opcaoPapel(select,papel){
+if(!select){
+return null;
+}
+for(var i=0;i<select.options.length;i++){
+if(correspondePapel(select.options[i],papel)){
+return select.options[i];
+}
+}
+return null;
+}
+function opcaoTiragem(select,q){
+if(!select){
+return null;
+}
+for(var i=0;i<select.options.length;i++){
+if(correspondeTiragem(select.options[i],q)){
+return select.options[i];
+}
+}
+return null;
+}
+function campos(){
+if(!formulario){
+return null;
+}
+var selects=formulario.querySelectorAll("select");
+var papel=null;
+var tiragem=null;
+for(var i=0;i<selects.length;i++){
+var select=selects[i];
+if(
+opcaoPapel(select,papeis[0]) &&
+opcaoPapel(select,papeis[1])
+){
+papel=select;
+continue;
+}
+if(
+opcaoTiragem(select,100) ||
+opcaoTiragem(select,210) ||
+opcaoTiragem(select,1000)
+){
+tiragem=select;
+}
+}
+if(!papel || !tiragem){
+return null;
+}
+return {
+papel:papel,
+tiragem:tiragem
+};
+}
+function selecionar(select,opcao){
+if(!select || !opcao || opcao.disabled){
+return false;
+}
+if(select.value===opcao.value){
+return true;
+}
+var grupo=select.closest(
+".js-product-variants-group"
+)||select.closest(".form-group")
+||select.parentElement;
+var clicado=false;
+if(grupo){
+var botoes=grupo.querySelectorAll(
+".js-insta-variant,.btn-variant,[data-option]"
+);
+for(var i=0;i<botoes.length;i++){
+var botao=botoes[i];
+var valor=botao.getAttribute("data-option");
+var texto=normalizar(botao.textContent);
+var textoOpcao=normalizar(opcao.textContent);
+if(
+valor===opcao.value ||
+(texto!=="" && texto===textoOpcao)
+){
+if(
+!botao.disabled &&
+botao.getAttribute("aria-disabled")!=="true"
+){
+botao.click();
+clicado=true;
+break;
+}
+}
+}
+}
+if(!clicado || select.value!==opcao.value){
+select.value=opcao.value;
+select.dispatchEvent(
+new Event("input",{bubbles:true})
+);
+select.dispatchEvent(
+new Event("change",{bubbles:true})
+);
+}
+return select.value===opcao.value;
+}
+function converterPreco(valor){
+var texto=String(valor||"").trim();
+var limpo="";
+for(var i=0;i<texto.length;i++){
+var letra=texto.charAt(i);
+if(
+(letra>="0" && letra<="9") ||
+letra==="." ||
+letra===","
+){
+limpo+=letra;
+}
+}
+if(limpo===""){
+return NaN;
+}
+if(limpo.indexOf(",")!==-1){
+limpo=limpo.split(".").join("");
+limpo=limpo.split(",").join(".");
+}
+return Number(limpo);
+}
+function precoNativo(){
+if(!produto){
+return NaN;
+}
+var elemento=produto.querySelector("#price_display")
+||produto.querySelector(".js-price-display");
+if(!elemento){
+return NaN;
+}
+return converterPreco(elemento.textContent);
+}
+function selecaoCorreta(){
+var c=campos();
+if(!c){
+return false;
+}
+var papel=c.papel.options[c.papel.selectedIndex];
+var tiragem=c.tiragem.options[c.tiragem.selectedIndex];
+return (
+correspondePapel(papel,papeis[papelAtual]) &&
+correspondeTiragem(tiragem,quantidadeAtual)
+);
+}
+function precoCorreto(){
+var nativo=precoNativo();
+var esperado=atual().preco;
+return (
+Number.isFinite(nativo) &&
+Math.round(nativo*100)===
+Math.round(esperado*100)
+);
+}
+function botaoCompra(){
+if(!formulario){
+return null;
+}
+return formulario.querySelector(
+".js-addtocart,.js-prod-submit,button[type='submit'],input[type='submit']"
+);
+}
+function compraValida(){
+var botao=botaoCompra();
+return (
+confirmado &&
+!carregando &&
+selecaoCorreta() &&
+precoCorreto() &&
+botao &&
+!botao.disabled &&
+botao.getAttribute("aria-disabled")!=="true"
+);
+}
+function ocultarOriginais(){
+if(!produto || !variantes){
+return;
+}
+variantes.classList.add("mp-cartao-nativo");
+var seletores=[
+"#price_display",
+"#compare_price_display",
+".js-compare-price-display",
+".js-price-display",
+".js-installments-container",
+".js-product-installments",
+".js-payment-discount-price-product"
+];
+for(var i=0;i<seletores.length;i++){
+var elementos=produto.querySelectorAll(
+seletores[i]
+);
+for(var j=0;j<elementos.length;j++){
+elementos[j].classList.add(
+"mp-cartao-preco-original"
+);
+}
+}
+}
+function imagemFormato(){
+return `
+        <svg viewBox="0 0 300 180"
+             xmlns="http://www.w3.org/2000/svg">
+
+            <rect width="300" height="180"
+                  fill="#f5f5f5"/>
+
+            <g class="mp-anim-formato">
+
+                <rect x="68" y="43"
+                      width="172" height="96"
+                      rx="5" fill="#000"
+                      opacity=".08"/>
+
+                <rect x="64" y="38"
+                      width="172" height="96"
+                      rx="5" fill="#222"/>
+
+                <rect x="64" y="38"
+                      width="172" height="10"
+                      rx="3" fill="#F50092"/>
+
+                <circle cx="93" cy="78"
+                        r="13" fill="#F50092"/>
+
+                <rect x="115" y="67"
+                      width="90" height="6"
+                      rx="3" fill="#fff"/>
+
+                <rect x="115" y="80"
+                      width="65" height="4"
+                      rx="2" fill="#aaa"/>
+
+                <rect x="82" y="112"
+                      width="58" height="4"
+                      rx="2" fill="#ccc"/>
+
+            </g>
+
+            <g class="mp-anim-medida"
+               stroke="#F50092"
+               stroke-width="1.5">
+
+                <line x1="64" y1="149"
+                      x2="236" y2="149"/>
+
+                <line x1="64" y1="144"
+                      x2="64" y2="154"/>
+
+                <line x1="236" y1="144"
+                      x2="236" y2="154"/>
+
+                <line x1="43" y1="38"
+                      x2="43" y2="134"/>
+
+                <line x1="38" y1="38"
+                      x2="48" y2="38"/>
+
+                <line x1="38" y1="134"
+                      x2="48" y2="134"/>
+
+            </g>
+
+            <text x="150" y="166"
+                  text-anchor="middle"
+                  font-size="12"
+                  fill="#555">9 cm</text>
+
+            <text x="31" y="86"
+                  text-anchor="middle"
+                  font-size="12"
+                  fill="#555"
+                  transform="rotate(-90 31 86)">5 cm</text>
+
+        </svg>`;
+}
+function imagemImpressao(){
+return `
+        <svg viewBox="0 0 300 180"
+             xmlns="http://www.w3.org/2000/svg">
+
+            <rect width="300" height="180"
+                  fill="#f5f5f5"/>
+
+            <g transform="translate(15 35)">
+
+                <g class="mp-anim-frente">
+
+                    <rect x="3" y="4"
+                          width="128" height="76"
+                          rx="4" fill="#000"
+                          opacity=".08"/>
+
+                    <rect width="128" height="76"
+                          rx="4" fill="#222"/>
+
+                    <rect width="128" height="9"
+                          rx="3" fill="#F50092"/>
+
+                    <circle cx="25" cy="34"
+                            r="10" fill="#F50092"/>
+
+                    <rect x="43" y="26"
+                          width="70" height="5"
+                          rx="2" fill="#fff"/>
+
+                    <rect x="43" y="37"
+                          width="50" height="4"
+                          rx="2" fill="#aaa"/>
+
+                    <rect x="18" y="58"
+                          width="42" height="4"
+                          rx="2" fill="#ddd"/>
+
+                </g>
+
+                <text x="64" y="103"
+                      text-anchor="middle"
+                      font-size="12"
+                      fill="#555">Frente</text>
+
+            </g>
+
+            <g transform="translate(157 35)">
+
+                <g class="mp-anim-verso">
+
+                    <rect x="3" y="4"
+                          width="128" height="76"
+                          rx="4" fill="#000"
+                          opacity=".08"/>
+
+                    <rect width="128" height="76"
+                          rx="4" fill="#F50092"/>
+
+                    <rect x="23" y="22"
+                          width="82" height="6"
+                          rx="3" fill="#fff"/>
+
+                    <rect x="34" y="35"
+                          width="60" height="4"
+                          rx="2" fill="#fff"/>
+
+                    <rect x="34" y="46"
+                          width="60" height="4"
+                          rx="2" fill="#fff"/>
+
+                </g>
+
+                <text x="64" y="103"
+                      text-anchor="middle"
+                      font-size="12"
+                      fill="#555">Verso</text>
+
+            </g>
+
+            <text x="150" y="163"
+                  text-anchor="middle"
+                  font-size="12"
+                  fill="#777">4/4 cores</text>
+
+        </svg>`;
+}
+function imagemPapel(gramatura){
+var espessura=gramatura===230?4:6;
+return `
+        <svg viewBox="0 0 300 180"
+             xmlns="http://www.w3.org/2000/svg">
+
+            <rect width="300" height="180"
+                  fill="#f5f5f5"/>
+
+            <path d="M55 113 L175 60 L247 92 L127 145 Z"
+                  fill="#000"
+                  opacity=".06"/>
+
+            <path d="M55 108 L175 55 L247 87 L127 140 Z"
+                  fill="#d4d4d4"/>
+
+            <path d="M55 101 L175 48 L247 80 L127 133 Z"
+                  fill="#e5e5e5"
+                  stroke="#bbb"/>
+
+            <g class="mp-anim-papel">
+
+                <path d="M55 94 L175 41 L247 73 L127 126 Z"
+                      fill="#fff"
+                      stroke="#aaa"
+                      stroke-width="${espessura/3}"/>
+
+                <path d="M75 93 L175 49 L226 72"
+                      fill="none"
+                      stroke="#eee"
+                      stroke-width="8"/>
+
+                <path class="mp-anim-brilho"
+                      d="M100 91 L190 51 L211 61 L121 101 Z"
+                      fill="#fff"
+                      opacity=".5"/>
+
+                <path d="M55 94 L127 126 L247 73"
+                      fill="none"
+                      stroke="#F50092"
+                      stroke-width="1.5"
+                      opacity=".55"/>
+
+            </g>
+
+            <text x="150" y="163"
+                  text-anchor="middle"
+                  font-size="14"
+                  font-weight="700"
+                  fill="#555">${gramatura} g</text>
+
+        </svg>`;
+}
+function radio(){
+return '<span class="mp-radio"></span>';
+}
+function secao(titulo,subtitulo,conteudo){
+return `
+        <div class="mp-section">
+
+            <div class="mp-heading">
+                ${titulo}
+            </div>
+
+            <div class="mp-subtitle">
+                ${subtitulo}
+            </div>
+
+            ${conteudo}
+
+        </div>`;
+}
+function linha(titulo,valor){
+return `
+        <div class="mp-line">
+            <span>${titulo}</span>
+            <strong>${valor}</strong>
+        </div>`;
+}
+function render(){
+if(!painel){
+return;
+}
+var papel=papeis[papelAtual];
+var item=atual();
+var html="";
+html+=secao(
+"1. Formato",
+"Dimensões do cartão de visita.",
+`
+            <div class="mp-option mp-fixed mp-active">
+
+                ${radio()}
+
+                <div class="mp-image">
+                    ${imagemFormato()}
+                </div>
+
+                <span class="mp-label">
+                    9 × 5 cm
+                </span>
+
+                <span class="mp-extra">
+                    Formato retangular
+                </span>
+
+            </div>`
+);
+html+=secao(
+"2. Impressão",
+"Configuração de cores do produto.",
+`
+            <div class="mp-option mp-fixed mp-active">
+
+                ${radio()}
+
+                <div class="mp-image">
+                    ${imagemImpressao()}
+                </div>
+
+                <span class="mp-label">
+                    4/4 — Frente e verso coloridos
+                </span>
+
+                <span class="mp-extra">
+                    Impressão colorida nos dois lados
+                </span>
+
+            </div>`
+);
+var htmlPapeis='<div class="mp-grid">';
+for(var i=0;i<papeis.length;i++){
+var p=papeis[i];
+var ativo=i===papelAtual;
+htmlPapeis+=`
+            <button type="button"
+                    class="mp-option ${ativo?"mp-active":""}"
+                    data-mp-papel="${i}"
+                    aria-pressed="${ativo}">
+
+                ${radio()}
+
+                <div class="mp-image">
+                    ${imagemPapel(p.gramatura)}
+                </div>
+
+                <span class="mp-label">
+                    ${p.nome}
+                </span>
+
+                <span class="mp-extra">
+                    Acabamento brilho
+                </span>
+
+            </button>`;
+}
+htmlPapeis+="</div>";
+html+=secao(
+"3. Papel e acabamento",
+"Selecione a gramatura desejada.",
+htmlPapeis
+);
+var htmlQuantidades='<div class="mp-grid">';
+for(var j=0;j<papel.quantidades.length;j++){
+var q=papel.quantidades[j];
+var selecionado=q.q===quantidadeAtual;
+var economia="";
+if(papel.gramatura===230 && q.q===1000){
+var desconto=Math.round(
+(1-(q.preco/q.q)/(60/100))*100
+);
+economia=`
+                <span class="mp-discount">
+                    ${desconto}% menos por unidade
+                </span>`;
+}
+htmlQuantidades+=`
+            <button type="button"
+                    class="mp-option mp-quantity ${selecionado?"mp-active":""}"
+                    data-mp-quantidade="${q.q}"
+                    aria-pressed="${selecionado}">
+
+                ${radio()}
+
+                <span class="mp-label">
+                    ${numero(q.q)} unidades
+                </span>
+
+                <span class="mp-value">
+                    ${moeda(q.preco)}
+                </span>
+
+                <span class="mp-unitario">
+                    ${unitario(q.preco/q.q)} por unidade
+                </span>
+
+                ${economia}
+
+            </button>`;
+}
+htmlQuantidades+="</div>";
+html+=secao(
+"4. Tiragem",
+"Escolha a quantidade disponível para o papel selecionado.",
+htmlQuantidades
+);
+var statusClasse="";
+if(confirmado){
+statusClasse="mp-success";
+}else if(erro){
+statusClasse="mp-error";
+}
+html+=`
+        <div class="mp-summary">
+
+            <div class="mp-heading">
+                Resumo do seu pedido
+            </div>
+
+            <div class="mp-subtitle">
+                Confira as especificações selecionadas.
+            </div>
+
+            ${linha("Produto","Cartões de visita")}
+
+            ${linha("Formato","9 × 5 cm")}
+
+            ${linha("Impressão","4/4 — Colorida")}
+
+            ${linha("Papel",papel.nome)}
+
+            ${linha("Acabamento","Brilho")}
+
+            ${linha("Tiragem",numero(item.q)+" unidades")}
+
+            ${linha("Valor unitário",unitario(item.preco/item.q))}
+
+            <div class="mp-total-box">
+
+                <span class="mp-total-label">
+                    Valor da tiragem selecionada
+                </span>
+
+                <strong class="mp-total">
+                    ${moeda(item.preco)}
+                </strong>
+
+            </div>
+
+            <div class="mp-status ${statusClasse}"
+                 aria-live="polite">
+
+                ${mensagem}
+
+            </div>
+
+            ${erro?'<button type="button" class="mp-retry" data-mp-retry="1">Tentar novamente</button>':""}
+
+        </div>`;
+painel.innerHTML=html;
+}
+async function aplicar(){
+var id=++operacao;
+confirmado=false;
+carregando=true;
+erro=false;
+mensagem="Atualizando as opções do produto...";
+render();
+try{
+var c=campos();
+if(!c){
+throw new Error(
+"Variações nativas não encontradas."
+);
+}
+var p=opcaoPapel(
+c.papel,
+papeis[papelAtual]
+);
+if(!p){
+throw new Error(
+"Gramatura não encontrada."
+);
+}
+selecionar(c.papel,p);
+await esperar(350);
+if(id!==operacao){
+return;
+}
+var encontrou=false;
+for(var i=0;i<25;i++){
+if(id!==operacao){
+return;
+}
+c=campos();
+if(c){
+var q=opcaoTiragem(
+c.tiragem,
+quantidadeAtual
+);
+if(q && !q.disabled){
+encontrou=selecionar(
+c.tiragem,
+q
+);
+if(encontrou){
+break;
+}
+}
+}
+await esperar(120);
+}
+if(!encontrou){
+throw new Error(
+"Tiragem não encontrada."
+);
+}
+var leituras=0;
+for(var j=0;j<40;j++){
+if(id!==operacao){
+return;
+}
+if(
+selecaoCorreta() &&
+precoCorreto()
+){
+leituras++;
+if(leituras>=3){
+confirmado=true;
+carregando=false;
+erro=false;
+mensagem="Configuração confirmada.";
+render();
+return;
+}
+}else{
+leituras=0;
+}
+await esperar(150);
+}
+throw new Error(
+"O preço cadastrado não corresponde à configuração selecionada."
+);
+}catch(e){
+if(id!==operacao){
+return;
+}
+confirmado=false;
+carregando=false;
+erro=true;
+mensagem=e.message;
+render();
+}
+}
+function selecaoInicial(){
+var c=campos();
+if(!c){
+return;
+}
+var p=c.papel.options[
+c.papel.selectedIndex
+];
+var q=c.tiragem.options[
+c.tiragem.selectedIndex
+];
+if(!p || !q){
+return;
+}
+for(var i=0;i<papeis.length;i++){
+if(correspondePapel(p,papeis[i])){
+papelAtual=i;
+quantidadeAtual=papeis[i]
+.quantidades[0].q;
+for(
+var j=0;
+j<papeis[i].quantidades.length;
+j++
+){
+var item=papeis[i].quantidades[j];
+if(correspondeTiragem(q,item.q)){
+quantidadeAtual=item.q;
+break;
+}
+}
+break;
+}
+}
+}
+function protegerCompra(){
+formulario.addEventListener(
+"submit",
+function(evento){
+if(!compraValida()){
+evento.preventDefault();
+evento.stopImmediatePropagation();
+if(!carregando){
+aplicar();
+}
+}
+},
+true
+);
+formulario.addEventListener(
+"click",
+function(evento){
+var botao=botaoCompra();
+if(!botao){
+return;
+}
+if(
+evento.target!==botao &&
+!botao.contains(evento.target)
+){
+return;
+}
+if(!compraValida()){
+evento.preventDefault();
+evento.stopImmediatePropagation();
+if(!carregando){
+aplicar();
+}
+}
+},
+true
+);
+}
+function iniciar(){
+if(document.getElementById("mp-cartao-config")){
+return true;
+}
+produto=document.querySelector("#single-product");
+if(!produto || !produtoCorreto()){
+return false;
+}
+variantes=produto.querySelector(
+".js-product-variants"
+)||produto.querySelector(
+".product-variants"
+);
+if(!variantes){
+return false;
+}
+formulario=variantes.closest("form")
+||produto.querySelector("form.js-product-form")
+||produto.querySelector("form");
+if(!formulario || !campos()){
+return false;
+}
+painel=document.createElement("div");
+painel.id="mp-cartao-config";
+variantes.parentNode.insertBefore(
+painel,
+variantes
+);
+produto.classList.add("mp-cartao-ativo");
+selecaoInicial();
+ocultarOriginais();
+painel.addEventListener(
+"click",
+function(evento){
+var papel=evento.target.closest(
+"[data-mp-papel]"
+);
+if(papel){
+var indice=Number(
+papel.getAttribute("data-mp-papel")
+);
+if(
+indice>=0 &&
+indice<papeis.length &&
+indice!==papelAtual
+){
+papelAtual=indice;
+quantidadeAtual=papeis[indice]
+.quantidades[0].q;
+aplicar();
+}
+return;
+}
+var quantidade=evento.target.closest(
+"[data-mp-quantidade]"
+);
+if(quantidade){
+var valor=Number(
+quantidade.getAttribute(
+"data-mp-quantidade"
+)
+);
+var disponiveis=papeis[papelAtual]
+.quantidades;
+for(var i=0;i<disponiveis.length;i++){
+if(disponiveis[i].q===valor){
+if(quantidadeAtual!==valor){
+quantidadeAtual=valor;
+aplicar();
+}
+break;
+}
+}
+return;
+}
+var retry=evento.target.closest(
+"[data-mp-retry]"
+);
+if(retry){
+aplicar();
+}
+}
+);
+protegerCompra();
+if(
+selecaoCorreta() &&
+precoCorreto()
+){
+confirmado=true;
+carregando=false;
+erro=false;
+mensagem="Configuração confirmada.";
+render();
+}else{
+aplicar();
+}
+setInterval(
+function(){
+if(!painel || !painel.isConnected){
+return;
+}
+if(
+confirmado &&
+!carregando &&
+(
+!selecaoCorreta() ||
+!precoCorreto()
+)
+){
+confirmado=false;
+aplicar();
+}
+},
+700
+);
+return true;
+}
+function executar(){
+var tentativas=0;
+function tentar(){
+tentativas++;
+if(iniciar()){
+return;
+}
+if(tentativas<60){
+setTimeout(tentar,200);
+}else{
+console.warn(
+"MP Gráfica: não foi possível localizar as variações dos cartões de visita."
+);
+}
+}
+tentar();
+}
+if(document.readyState==="loading"){
+document.addEventListener(
+"DOMContentLoaded",
+executar
+);
+}else{
+executar();
+}
+})();
+</script>
