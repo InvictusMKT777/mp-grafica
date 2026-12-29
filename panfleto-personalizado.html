@@ -1,0 +1,1212 @@
+<script>
+(function(){
+    var url=location.pathname.toLowerCase();
+    if(/\/(?:panfletos-flyers-personalizados|panfletos-flyers-teste-mp-96-descritivo)\/?$/.test(url)){
+        document.documentElement.classList.add('mp-flyer-pagina','mp-flyer-inicial');
+        setTimeout(function(){
+            document.documentElement.classList.remove('mp-flyer-inicial');
+        },10000);
+    }
+})();
+</script>
+
+<style>
+/* MP GRAFICA - PANFLETOS E FLYERS */
+/* ISOLAMENTO EXCLUSIVO DO PRODUTO */
+
+/* ANTIPISCADA */
+html.mp-flyer-inicial #single-product .js-product-variants,
+html.mp-flyer-pagina #single-product.mp-flyer-ativo .js-product-variants{
+    position:absolute!important;
+    left:-99999px!important;
+    width:1px!important;
+    height:1px!important;
+    overflow:hidden!important;
+    opacity:0!important;
+    visibility:hidden!important;
+    pointer-events:none!important;
+    transition:none!important;
+    animation:none!important;
+}
+
+/* OCULTAR PRECO ORIGINAL */
+html.mp-flyer-inicial #single-product #price_display,
+html.mp-flyer-inicial #single-product #compare_price_display,
+html.mp-flyer-ativo #single-product #price_display,
+html.mp-flyer-ativo #single-product #compare_price_display,
+html.mp-flyer-ativo #single-product .mp-flyer-preco-original,
+html.mp-flyer-ativo #single-product .mp-flyer-detalhes{
+    display:none!important;
+    visibility:hidden!important;
+    margin:0!important;
+    padding:0!important;
+}
+
+/* INFORMACOES DE PAGAMENTO */
+html.mp-flyer-inicial #single-product :is(
+    .js-product-installments,
+    .js-installments,
+    .js-installments-container,
+    .js-installments-modal,
+    .js-payment-details,
+    .js-payment-discount-price,
+    .js-product-payments-container,
+    .product-installments
+),
+html.mp-flyer-ativo #single-product :is(
+    .js-product-installments,
+    .js-installments,
+    .js-installments-container,
+    .js-installments-modal,
+    .js-payment-details,
+    .js-payment-discount-price,
+    .js-product-payments-container,
+    .product-installments
+){
+    display:none!important;
+    margin:0!important;
+    padding:0!important;
+}
+
+/* CONFIGURADOR */
+#mp-flyer-config{
+    --mp-flyer-cor:#F50092;
+    width:100%;
+    margin:15px 0;
+    font-family:Arial,sans-serif;
+    color:#161616;
+}
+
+#mp-flyer-config *{
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+}
+
+#mp-flyer-config .mp-section{
+    background:#fff;
+    border:1px solid #e1e1e1;
+    border-radius:12px;
+    padding:18px;
+    margin-bottom:14px;
+}
+
+#mp-flyer-config .mp-title{
+    font-size:19px;
+    font-weight:700;
+    margin-bottom:6px;
+}
+
+#mp-flyer-config .mp-subtitle{
+    font-size:13px;
+    color:#777;
+    margin-bottom:16px;
+    line-height:1.5;
+}
+
+#mp-flyer-config .mp-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+}
+
+#mp-flyer-config .mp-option{
+    appearance:none;
+    background:#fff;
+    color:#171717;
+    border:1px solid #ddd;
+    border-radius:9px;
+    padding:12px;
+    text-align:left;
+    cursor:pointer;
+    width:100%;
+    min-width:0;
+    font-family:inherit;
+    transition:border-color .2s,background .2s;
+}
+
+#mp-flyer-config .mp-option:hover{
+    border-color:var(--mp-flyer-cor);
+}
+
+#mp-flyer-config .mp-active{
+    border-color:var(--mp-flyer-cor);
+    box-shadow:inset 0 0 0 1px var(--mp-flyer-cor);
+    background:#fff5fa;
+}
+
+#mp-flyer-config .mp-option:disabled{
+    opacity:.4;
+    cursor:not-allowed;
+    background:#f5f5f5;
+}
+
+#mp-flyer-config .mp-image{
+    background:#f5f5f5;
+    aspect-ratio:5/3;
+    border-radius:6px;
+    margin-bottom:12px;
+    overflow:hidden;
+}
+
+#mp-flyer-config .mp-image svg{
+    width:100%;
+    height:100%;
+    display:block;
+}
+
+#mp-flyer-config .mp-label{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:6px;
+    font-size:14px;
+    font-weight:700;
+    line-height:1.4;
+}
+
+#mp-flyer-config .mp-radio{
+    width:18px;
+    height:18px;
+    flex:0 0 18px;
+    border-radius:50%;
+    border:1px solid #ccc;
+    background:#fff;
+}
+
+#mp-flyer-config .mp-active .mp-radio{
+    border:5px solid var(--mp-flyer-cor);
+}
+
+#mp-flyer-config .mp-extra{
+    font-size:12px;
+    color:#777;
+    display:block;
+    margin-top:6px;
+    line-height:1.4;
+}
+
+#mp-flyer-config .mp-discount{
+    display:inline-block;
+    background:#e8f5e4;
+    color:#287c24;
+    border-radius:4px;
+    padding:5px 7px;
+    font-size:10px;
+    font-weight:600;
+    margin-top:8px;
+}
+
+#mp-flyer-config .mp-value{
+    font-size:21px;
+    font-weight:800;
+    color:#000000;
+    margin-top:10px;
+}
+
+#mp-flyer-config .mp-summary{
+    background:#f7f7f7;
+    border:1px solid #e2e2e2;
+    border-radius:12px;
+    padding:18px;
+}
+
+#mp-flyer-config .mp-line{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    padding:12px 0;
+    border-bottom:1px solid #e3e3e3;
+    font-size:13px;
+}
+
+#mp-flyer-config .mp-line small{
+    display:block;
+    color:#777;
+    margin-bottom:4px;
+    font-size:11px;
+}
+
+#mp-flyer-config .mp-total{
+    font-size:32px;
+    font-weight:900;
+    color:#000000;
+    margin-top:5px;
+}
+
+#mp-flyer-config .mp-total-label{
+    font-size:12px;
+    color:#777;
+    margin-top:17px;
+}
+
+#mp-flyer-config .mp-status{
+    padding:12px;
+    margin-top:15px;
+    background:#ededed;
+    color:#666;
+    border-radius:7px;
+    font-size:12px;
+    line-height:1.5;
+}
+
+#mp-flyer-config .mp-success{
+    background:#e8f5e4;
+    color:#287c24;
+}
+
+#mp-flyer-config .mp-error{
+    background:#fff0f0;
+    color:#a40000;
+}
+
+#mp-flyer-config .mp-impressao{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+#mp-flyer-config .mp-impressao .mp-image{
+    width:110px;
+    flex:0 0 110px;
+    margin:0;
+}
+
+#mp-flyer-config .mp-impressao-texto{
+    flex:1;
+    min-width:0;
+}
+
+#single-product.mp-flyer-pendente .js-addtocart,
+#single-product.mp-flyer-pendente .js-prod-submit{
+    opacity:.5;
+}
+
+@media(max-width:767px){
+    #mp-flyer-config{margin:12px 0}
+    #mp-flyer-config .mp-section{
+        padding:12px;
+        border-radius:10px;
+    }
+    #mp-flyer-config .mp-grid{gap:8px}
+    #mp-flyer-config .mp-title{font-size:17px}
+    #mp-flyer-config .mp-subtitle,
+    #mp-flyer-config .mp-label{font-size:12px}
+    #mp-flyer-config .mp-option{padding:9px}
+    #mp-flyer-config .mp-radio{
+        width:16px;
+        height:16px;
+        flex-basis:16px;
+    }
+    #mp-flyer-config .mp-active .mp-radio{
+        border-width:4px;
+    }
+    #mp-flyer-config .mp-summary{padding:14px}
+    #mp-flyer-config .mp-value{font-size:18px}
+    #mp-flyer-config .mp-extra{font-size:11px}
+    #mp-flyer-config .mp-total{font-size:28px}
+    #mp-flyer-config .mp-impressao .mp-image{
+        width:85px;
+        flex-basis:85px;
+    }
+}
+</style>
+
+<script>
+(function(){
+'use strict';
+
+var raiz=document.documentElement;
+var produto,painel,formulario;
+var fi=0,qi=0;
+var ocupado=false,confirmado=false;
+
+/* VARIACOES REAIS */
+var formatos=[
+    {
+        nome:'10 x 15 cm',
+        medida:'10x15cm',
+        nativo:'10x15cm - 4/0 Frente Colorida - 90g',
+        descricao:'Formato tradicional',
+        papel:90,
+        largura:10,
+        altura:15,
+        quantidades:[
+            {q:1000,preco:180},
+            {q:1250,preco:195},
+            {q:2500,preco:230},
+            {q:5000,preco:330}
+        ]
+    },
+    {
+        nome:'7,5 x 10 cm',
+        medida:'7,5x10cm',
+        nativo:'7,5x10cm - 4/0 Frente Colorida - 170g',
+        descricao:'Formato compacto',
+        papel:170,
+        largura:7.5,
+        altura:10,
+        quantidades:[
+            {q:100,preco:75},
+            {q:200,preco:145}
+        ]
+    }
+];
+
+function normalizar(v){
+    return String(v||'')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g,'')
+        .toLowerCase()
+        .replace(/×/g,'x')
+        .replace(/[–—]/g,'-')
+        .replace(/\s+/g,'')
+        .replace(/,/g,'.');
+}
+
+function moeda(v){
+    return Number(v).toLocaleString('pt-BR',{
+        style:'currency',
+        currency:'BRL'
+    });
+}
+
+function numero(v){
+    return Number(v).toLocaleString('pt-BR');
+}
+
+function unitario(v){
+    return 'R$ '+Number(v).toLocaleString('pt-BR',{
+        minimumFractionDigits:3,
+        maximumFractionDigits:3
+    });
+}
+
+function esperar(ms){
+    return new Promise(function(r){
+        setTimeout(r,ms);
+    });
+}
+
+function atual(){
+    return formatos[fi].quantidades[qi];
+}
+
+/* IDENTIFICACAO EXCLUSIVA */
+function produtoCorreto(){
+    var h=produto.querySelector('h1')||
+        document.querySelector('h1');
+
+    return h&&normalizar(h.textContent)===
+        normalizar('Panfletos e Flyers Personalizados');
+}
+
+/* OCULTACAO REFORCADA DO PRECO */
+function ocultarOriginais(){
+
+    if(!produto||!painel)return;
+
+    var precos=produto.querySelectorAll(
+        '#price_display,#compare_price_display,'+
+        '.js-price-display,.js-compare-price-display'
+    );
+
+    precos.forEach(function(el){
+
+        if(painel.contains(el))return;
+
+        el.classList.add('mp-flyer-preco-original');
+
+        el.style.setProperty('display','none','important');
+        el.style.setProperty('visibility','hidden','important');
+
+    });
+
+    var elementos=produto.querySelectorAll(
+        'a,button,span,[role="button"]'
+    );
+
+    elementos.forEach(function(el){
+
+        if(painel.contains(el))return;
+
+        var t=normalizar(el.textContent);
+
+        if(t==='vermaisdetalhes'||
+           t==='vermaisdetalhe'){
+
+            el.classList.add('mp-flyer-detalhes');
+
+            el.style.setProperty(
+                'display','none','important'
+            );
+
+        }
+    });
+
+    /* REMOVER ESPACO VAZIO DO PRECO */
+
+    var preco=produto.querySelector('#price_display');
+
+    if(preco){
+
+        var pai=preco.closest(
+            '.js-product-price-container,'+
+            '.product-price-container,'+
+            '.price-container'
+        );
+
+        if(pai&&!pai.contains(painel)&&
+           !pai.querySelector(
+               'h1,.js-addtocart,.js-prod-submit,'+
+               '.js-product-variants'
+           )){
+
+            pai.classList.add('mp-flyer-preco-original');
+
+        }
+    }
+}
+
+/* ILUSTRACOES */
+
+function imagemFormato(f){
+
+    var w=f.largura*5.5;
+    var h=f.altura*5.5;
+    var x=(160-w)/2;
+    var y=(120-h)/2;
+
+    return `<div class="mp-image">
+    <svg viewBox="0 0 160 120">
+        <rect width="160" height="120" fill="#f5f5f5"/>
+        <rect x="${x+4}" y="${y+4}" width="${w}" height="${h}" rx="2" fill="#d8d8d8"/>
+        <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="#fff" stroke="#ddd"/>
+        <rect x="${x+4}" y="${y+4}" width="${w-8}" height="${h*.30}" fill="#F50092"/>
+        <rect x="${x+4}" y="${y+h*.39}" width="${w-8}" height="${h*.20}" fill="#00b8df"/>
+        <rect x="${x+4}" y="${y+h*.65}" width="${w-8}" height="3" fill="#444"/>
+        <rect x="${x+4}" y="${y+h*.73}" width="${w-12}" height="3" fill="#bbb"/>
+        <rect x="${x+4}" y="${y+h*.81}" width="${w-16}" height="3" fill="#bbb"/>
+    </svg></div>`;
+}
+
+function imagemImpressao(){
+
+    return `<div class="mp-image">
+    <svg viewBox="0 0 160 120">
+        <rect width="160" height="120" fill="#f5f5f5"/>
+        <rect x="17" y="12" width="55" height="83" fill="#fff" stroke="#ccc"/>
+        <rect x="21" y="16" width="47" height="25" fill="#F50092"/>
+        <rect x="21" y="45" width="47" height="17" fill="#00b8df"/>
+        <rect x="21" y="67" width="47" height="10" fill="#f9d634"/>
+        <rect x="21" y="81" width="32" height="3" fill="#444"/>
+        <rect x="88" y="12" width="55" height="83" fill="#fff" stroke="#ccc"/>
+        <text x="44" y="109" text-anchor="middle" font-size="10" fill="#555">Frente</text>
+        <text x="115" y="109" text-anchor="middle" font-size="10" fill="#555">Verso</text>
+    </svg></div>`;
+}
+
+function imagemPapel(g){
+
+    var e=g===90?3:7;
+
+    return `<div class="mp-image">
+    <svg viewBox="0 0 160 120">
+        <rect width="160" height="120" fill="#f5f5f5"/>
+        <path d="M15 48 L82 15 L145 48 L145 ${48+e} L78 ${82+e} L15 ${48+e} Z" fill="#bdbdbd" stroke="#aaa"/>
+        <path d="M15 48 L82 15 L145 48 L78 82 Z" fill="#fff" stroke="#ccc"/>
+        <text x="80" y="105" text-anchor="middle" font-size="14" font-weight="bold" fill="#555">${g} g/m²</text>
+    </svg></div>`;
+}
+
+function secao(t,d){
+    return `<section class="mp-section">
+        <div class="mp-title">${t}</div>
+        <div class="mp-subtitle">${d}</div>`;
+}
+
+function radio(){
+    return '<span class="mp-radio"></span>';
+}
+
+/* VARIACOES NATIVAS */
+
+function opcao(campo,valor){
+
+    var n=normalizar(valor);
+
+    return Array.from(campo.options).find(function(o){
+        return normalizar(o.value)===n||
+            normalizar(o.textContent)===n;
+    });
+}
+
+function campos(){
+
+    var bloco=produto.querySelector('.js-product-variants');
+
+    if(!bloco)return null;
+
+    var lista=Array.from(bloco.querySelectorAll('select'));
+
+    var especificacoes=lista.find(function(s){
+        return formatos.some(function(f){
+            return !!opcao(s,f.nativo);
+        });
+    });
+
+    var tiragem=lista.find(function(s){
+        return s!==especificacoes&&formatos.some(function(f){
+            return f.quantidades.some(function(q){
+                return !!opcao(s,q.q+' unidades');
+            });
+        });
+    });
+
+    return especificacoes&&tiragem?
+        [especificacoes,tiragem]:null;
+}
+
+function selecionar(campo,valor){
+
+    var o=opcao(campo,valor);
+
+    if(!o||o.disabled)return false;
+
+    if(campo.value===o.value)return true;
+
+    var grupo=campo.closest('.js-product-variants-group')||
+        campo.parentElement;
+
+    var botoes=Array.from(grupo.querySelectorAll(
+        '.js-insta-variant,.btn-variant,[data-option]'
+    ));
+
+    var b=botoes.find(function(el){
+
+        if(el.tagName==='OPTION'||
+           el.tagName==='SELECT')return false;
+
+        return [
+            el.getAttribute('data-option'),
+            el.getAttribute('data-value'),
+            el.textContent
+        ].some(function(v){
+
+            return v!==null&&(
+                normalizar(v)===normalizar(valor)||
+                String(v)===o.value
+            );
+
+        });
+    });
+
+    if(b&&!b.disabled&&
+       b.getAttribute('aria-disabled')!=='true'){
+
+        b.click();
+
+    }
+
+    if(campo.isConnected&&campo.value!==o.value){
+
+        campo.value=o.value;
+
+        campo.dispatchEvent(
+            new Event('input',{bubbles:true})
+        );
+
+        campo.dispatchEvent(
+            new Event('change',{bubbles:true})
+        );
+
+    }
+
+    return true;
+}
+
+/* LER PRECO MESMO OCULTO */
+
+function precoNativo(){
+
+    var el=produto.querySelector('#price_display');
+
+    if(!el)return null;
+
+    var t=el.textContent.replace(/[^\d,.]/g,'');
+
+    if(!t)return null;
+
+    if(t.indexOf(',')>=0){
+        t=t.replace(/\./g,'').replace(',','.');
+    }
+
+    var p=Number(t);
+
+    return Number.isFinite(p)?p:null;
+}
+
+function selecaoCorreta(){
+
+    var c=campos();
+
+    if(!c)return false;
+
+    var a=opcao(c[0],formatos[fi].nativo);
+    var b=opcao(c[1],atual().q+' unidades');
+
+    return !!a&&!!b&&!a.disabled&&!b.disabled&&
+        c[0].value===a.value&&
+        c[1].value===b.value;
+}
+
+function compraValida(){
+
+    var p=precoNativo();
+
+    return confirmado&&!ocupado&&
+        selecaoCorreta()&&p!==null&&
+        Math.abs(p-atual().preco)<0.01;
+}
+
+function status(t,tipo){
+
+    var el=painel.querySelector('.mp-status');
+
+    if(el){
+        el.className='mp-status '+(tipo||'');
+        el.textContent=t;
+    }
+}
+
+/* SINCRONIZACAO */
+
+async function aplicar(){
+
+    if(ocupado)return;
+
+    ocupado=true;
+    confirmado=false;
+
+    produto.classList.add('mp-flyer-pendente');
+
+    render();
+
+    try{
+
+        var c=campos();
+
+        if(!c){
+            throw new Error(
+                'As variações cadastradas não foram localizadas.'
+            );
+        }
+
+        if(!selecionar(c[0],formatos[fi].nativo)){
+            throw new Error('Formato indisponível.');
+        }
+
+        var ok=false;
+
+        for(var i=0;i<25;i++){
+
+            await esperar(100);
+
+            c=campos();
+
+            if(c&&selecionar(
+                c[1],atual().q+' unidades'
+            )){
+                ok=true;
+                break;
+            }
+        }
+
+        if(!ok){
+            throw new Error(
+                'Tiragem indisponível para este formato.'
+            );
+        }
+
+        var leituras=0;
+
+        for(var j=0;j<35;j++){
+
+            await esperar(120);
+
+            var p=precoNativo();
+
+            if(selecaoCorreta()&&p!==null&&
+                Math.abs(p-atual().preco)<0.01){
+
+                leituras++;
+
+                if(leituras>=3){
+                    confirmado=true;
+                    break;
+                }
+
+            }else{
+                leituras=0;
+            }
+        }
+
+        if(!confirmado){
+            throw new Error(
+                'Não foi possível confirmar o preço da variação.'
+            );
+        }
+
+        ocupado=false;
+
+        produto.classList.remove('mp-flyer-pendente');
+
+        render();
+        ocultarOriginais();
+
+        status(
+            'Personalização confirmada. Produto pronto para compra.',
+            'mp-success'
+        );
+
+    }catch(e){
+
+        ocupado=false;
+        confirmado=false;
+
+        render();
+        status(e.message,'mp-error');
+
+    }
+}
+
+/* APRESENTACAO */
+
+function render(){
+
+    var f=formatos[fi];
+    var q=atual();
+    var h='';
+    var bloqueado=ocupado?'disabled':'';
+
+    /* FORMATO */
+
+    h+=secao(
+        '1. Formato',
+        'Escolha o tamanho do seu material gráfico.'
+    );
+
+    h+='<div class="mp-grid">';
+
+    formatos.forEach(function(item,i){
+
+        h+=`<button type="button"
+            data-formato="${i}"
+            aria-pressed="${fi===i}"
+            class="mp-option ${fi===i?'mp-active':''}"
+            ${bloqueado}>
+
+            ${imagemFormato(item)}
+
+            <span class="mp-label">
+                <span>${item.nome}</span>
+                ${radio()}
+            </span>
+
+            <span class="mp-extra">
+                ${item.descricao}
+            </span>
+
+        </button>`;
+
+    });
+
+    h+='</div></section>';
+
+    /* IMPRESSAO */
+
+    h+=secao(
+        '2. Impressão',
+        'Confira como será a impressão do seu material.'
+    );
+
+    h+=`<div class="mp-option mp-active mp-impressao">
+
+        ${imagemImpressao()}
+
+        <div class="mp-impressao-texto">
+
+            <div class="mp-label">
+                <span>4/0 — Frente colorida</span>
+                ${radio()}
+            </div>
+
+            <span class="mp-extra">
+                Impressão colorida na frente e verso sem impressão.
+            </span>
+
+        </div>
+
+    </div></section>`;
+
+    /* PAPEL */
+
+    h+=secao(
+        '3. Papel e gramatura',
+        'As gramaturas disponíveis dependem do formato.'
+    );
+
+    h+='<div class="mp-grid">';
+
+    [90,170].forEach(function(g){
+
+        var ativo=f.papel===g;
+
+        h+=`<button type="button"
+            class="mp-option ${ativo?'mp-active':''}"
+            aria-pressed="${ativo}"
+            ${ativo?'':'disabled'}>
+
+            ${imagemPapel(g)}
+
+            <span class="mp-label">
+                <span>${g} g/m²</span>
+                ${radio()}
+            </span>
+
+            <span class="mp-extra">
+                ${ativo?
+                    'Disponível neste formato':
+                    'Indisponível neste formato'}
+            </span>
+
+        </button>`;
+
+    });
+
+    h+='</div></section>';
+
+    /* QUANTIDADE */
+
+    h+=secao(
+        '4. Quantidade',
+        'Selecione a tiragem desejada.'
+    );
+
+    h+='<div class="mp-grid">';
+
+    var base=f.quantidades[0].preco/
+        f.quantidades[0].q;
+
+    f.quantidades.forEach(function(item,i){
+
+        var custo=item.preco/item.q;
+
+        var economia=Math.round(
+            (1-custo/base)*100
+        );
+
+        h+=`<button type="button"
+            data-quantidade="${i}"
+            aria-pressed="${qi===i}"
+            class="mp-option ${qi===i?'mp-active':''}"
+            ${bloqueado}>
+
+            <span class="mp-label">
+                <span>${numero(item.q)} unidades</span>
+                ${radio()}
+            </span>
+
+            <div class="mp-value">
+                ${moeda(item.preco)}
+            </div>
+
+            <span class="mp-extra">
+                <span style="color:#000000">${unitario(custo)} / unid.</span>
+            </span>
+
+            ${economia>0?
+                '<span class="mp-discount">Economia de '+
+                economia+'% por unidade</span>':''}
+
+        </button>`;
+
+    });
+
+    h+='</div></section>';
+
+    /* RESUMO */
+
+    h+=`<section class="mp-summary">
+
+        <div class="mp-title">
+            Resumo da personalização
+        </div>
+
+        <div class="mp-line">
+            <span>
+                <small>Formato</small>
+                ${f.nome}
+            </span>
+            <strong>Selecionado</strong>
+        </div>
+
+        <div class="mp-line">
+            <span>
+                <small>Impressão</small>
+                4/0 — Frente colorida
+            </span>
+            <strong>Incluso</strong>
+        </div>
+
+        <div class="mp-line">
+            <span>
+                <small>Papel / gramatura</small>
+                ${f.papel} g/m²
+            </span>
+            <strong>Incluso</strong>
+        </div>
+
+        <div class="mp-line">
+            <span>
+                <small>Quantidade</small>
+                ${numero(q.q)} unidades
+            </span>
+            <strong style="color:#000000">${moeda(q.preco)}</strong>
+        </div>
+
+        <div class="mp-line">
+            <span>Preço por unidade</span>
+            <strong style="color:#000000">${unitario(q.preco/q.q)}</strong>
+        </div>
+
+        <div class="mp-total-label">
+            ${confirmado?
+                'Valor total da tiragem':
+                'Valor previsto da tiragem'}
+        </div>
+
+        <div class="mp-total">
+            ${moeda(confirmado?precoNativo():q.preco)}
+        </div>
+
+        <div class="mp-status ${confirmado?'mp-success':''}"
+             aria-live="polite">
+
+            ${ocupado?
+                'Atualizando personalização...':
+                confirmado?
+                'Personalização confirmada.':
+                'Aguardando confirmação da loja.'}
+
+        </div>
+
+    </section>`;
+
+    painel.innerHTML=h;
+}
+
+/* INICIALIZACAO */
+
+function iniciar(){
+
+    if(document.getElementById('mp-flyer-config')){
+        return true;
+    }
+
+    produto=document.querySelector('#single-product');
+
+    if(!produto||!produtoCorreto())return false;
+
+    var original=produto.querySelector(
+        '.js-product-variants'
+    );
+
+    if(!original)return false;
+
+    formulario=original.closest('form')||
+        produto.querySelector(
+            '#product_form,form.js-product-form'
+        );
+
+    if(!formulario)return false;
+
+    var c=campos();
+
+    if(!c)return false;
+
+    /* PRESERVAR SELECAO INICIAL */
+
+    formatos.forEach(function(f,i){
+
+        var a=opcao(c[0],f.nativo);
+
+        if(a&&c[0].value===a.value){
+
+            fi=i;
+
+            f.quantidades.forEach(function(q,j){
+
+                var b=opcao(c[1],q.q+' unidades');
+
+                if(b&&c[1].value===b.value){
+                    qi=j;
+                }
+
+            });
+        }
+    });
+
+    painel=document.createElement('div');
+    painel.id='mp-flyer-config';
+
+    original.insertAdjacentElement(
+        'beforebegin',painel
+    );
+
+    /* ATIVACAO EXCLUSIVA */
+
+    raiz.classList.add(
+        'mp-flyer-pagina',
+        'mp-flyer-ativo'
+    );
+
+    produto.classList.add('mp-flyer-ativo');
+
+    ocultarOriginais();
+
+    /* INTERACOES */
+
+    painel.addEventListener('click',function(e){
+
+        var b=e.target.closest('button');
+
+        if(!b||b.disabled||ocupado)return;
+
+        e.preventDefault();
+
+        if(b.hasAttribute('data-formato')){
+
+            var novo=Number(
+                b.getAttribute('data-formato')
+            );
+
+            if(novo!==fi){
+                fi=novo;
+                qi=0;
+            }
+
+            aplicar();
+
+        }else if(
+            b.hasAttribute('data-quantidade')
+        ){
+
+            qi=Number(
+                b.getAttribute('data-quantidade')
+            );
+
+            aplicar();
+
+        }
+    });
+
+    /* PROTEGER COMPRA INCORRETA */
+
+    function proteger(e){
+
+        if(compraValida())return;
+
+        e.preventDefault();
+        e.stopImmediatePropagation();
+
+        if(!ocupado)aplicar();
+    }
+
+    formulario.addEventListener(
+        'submit',proteger,true
+    );
+
+    formulario.addEventListener('click',function(e){
+
+        if(e.target.closest(
+            '.js-addtocart,.js-prod-submit,'+
+            'button[type="submit"],input[type="submit"]'
+        )){
+            proteger(e);
+        }
+
+    },true);
+
+    /* REAPLICAR OCULTACAO QUANDO O TEMA
+       ATUALIZAR PRECO OU VARIACOES */
+
+    var agendado=false;
+
+    var observer=new MutationObserver(function(){
+
+        if(agendado)return;
+
+        agendado=true;
+
+        requestAnimationFrame(function(){
+
+            agendado=false;
+            ocultarOriginais();
+
+        });
+    });
+
+    observer.observe(produto,{
+        childList:true,
+        subtree:true,
+        characterData:true
+    });
+
+    render();
+
+    raiz.classList.remove('mp-flyer-inicial');
+
+    aplicar();
+
+    return true;
+}
+
+/* CARREGAMENTO */
+
+function executar(){
+
+    if(iniciar())return;
+
+    var tentativas=0;
+
+    var timer=setInterval(function(){
+
+        tentativas++;
+
+        if(iniciar()||tentativas>=50){
+
+            clearInterval(timer);
+
+            raiz.classList.remove(
+                'mp-flyer-inicial'
+            );
+        }
+
+    },200);
+}
+
+if(document.readyState==='loading'){
+
+    document.addEventListener(
+        'DOMContentLoaded',executar
+    );
+
+}else{
+
+    executar();
+
+}
+
+})();
+</script>
